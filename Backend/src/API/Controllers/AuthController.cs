@@ -39,7 +39,10 @@ public class AuthController : ControllerBase
         var result = await _userManager.CreateAsync(user, request.Password);
 
         if (!result.Succeeded)
-            return BadRequest(result.Errors);
+        {
+            var errors = result.Errors.Select(e => e.Description).ToList();
+            return BadRequest(new { detail = string.Join(", ", errors), errors });
+        }
 
         var (accessToken, refreshToken) = _tokenService.GenerateTokens(user);
 
