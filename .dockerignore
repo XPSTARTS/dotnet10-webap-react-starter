@@ -1,0 +1,13 @@
+**/node_modules
+**/bin
+**/obj
+**/.vs
+**/.vscode
+**/dist
+**/logs
+*.user
+.git
+.gitignore
+README.md
+.env
+.env.local
