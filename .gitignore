@@ -1,0 +1,55 @@
+# ============================================================================
+# Full-stack template — .NET backend + React frontend artifacts
+# ============================================================================
+
+# .NET
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.nupkg
+*.snupkg
+packages/
+TestResults/
+*.user
+.vs/
+.vscode/
+[Dd]ebugPublic/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+
+# IDE / user secrets
+UserSecrets/
+secret.json
+secrets.json
+
+# React / Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Vite / build output
+dist/
+dist-ssr/
+*.local
+
+# macOS / Windows / Linux
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.swp
+*~
+
+# Env files (never commit secrets)
+.env
+.env.local
+.env.*.local
+
+appsetting.Production.json
