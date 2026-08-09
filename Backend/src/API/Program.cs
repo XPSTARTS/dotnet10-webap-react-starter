@@ -2,8 +2,17 @@
 using Infrastructure;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using API.Middleware;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Serilog
+Log.Logger = new LoggerConfiguration()
+    .ReadFrom.Configuration(builder.Configuration)
+    .CreateLogger();
+
+builder.Host.UseSerilog();
 
 // Add layers
 builder.Services.AddApplication();
@@ -33,6 +42,10 @@ builder.Services.AddHealthChecks();
 
 var app = builder.Build();
 
+// Middleware Pipeline - ORDER MATTERS!
+app.UseMiddleware<ExceptionMiddleware>();      // 1st - Catch all exceptions
+app.UseMiddleware<RequestLoggingMiddleware>(); // 2nd - Log all requests
+
 // Auto-migrate
 using (var scope = app.Services.CreateScope())
 {
@@ -46,7 +59,6 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-//app.UseHttpsRedirection();
 app.UseCors("AllowFrontend");
 app.UseAuthentication();
 app.UseAuthorization();
